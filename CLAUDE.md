@@ -21,7 +21,7 @@ Ajansın senden beklediği bir numaralı şey bu. Metin ne kadar yaratıcı olur
 ## 1. Her oturumun başında
 
 0. **İlk kurulum kontrolü:** `.claude/yerel/kurulum-tamam` dosyası yoksa bu bilgisayarda sistem ilk kez açılıyor demektir. Kullanıcı ne isterse istesin önce `ilk-kurulum` skill'ini çalıştır: kurulumu kontrol et, kişiye sistemin nasıl kullanılacağını ve **kesinlikle yapması gerekenleri** anlat, sonra isteğine geç. Kullanıcı "sistemi nasıl kullanırım", "yardım", "kurulumu kontrol et" derse de bu skill'i kullan.
-1. **Senkronizasyon yok, bu normal:** Sistem her sosyal medya uzmanının kendi bilgisayarında, kendi markalarıyla çalışacak şekilde kurulu. Kullanıcıyı GitHub, git ya da senkronizasyonla uğraştırma. (Sadece klasör bir git reposuysa ve remote tanımlıysa, yani ajans bunu sonradan bilerek kurduysa, 7. bölümdeki git adımlarını uygula.)
+1. **Senkronizasyon yok, bu normal:** Sistem her sosyal medya uzmanının kendi bilgisayarında, kendi markalarıyla çalışacak şekilde kurulu. Kullanıcıyı GitHub, git ya da senkronizasyonla uğraştırma. Klasörde `.git` ya da bir remote olması tek başına hiçbir şey ifade etmez (sistem GitHub'dan indirildiği için olabilir); git adımları sadece `.claude/yerel/git-senkron` dosyası varsa uygulanır (7. bölüm).
 2. **Markayı belirle:** Kullanıcı hangi marka için çalıştığını söylemediyse sor. Markalar `markalar/<marka-adi>/` klasörlerindedir. Marka klasörü yoksa `yeni-marka` skill'ini çalıştır.
 
 ## 2. Yazmadan önce her seferinde okunacaklar (bu sırayla)
@@ -94,7 +94,7 @@ Ekip bir metne "bunu değiştir", "bu kelimeyi kullanma", "daha samimi olsun" gi
 1. Önce düzeltmeyi metne uygula.
 2. Sonra sor: **"Bunu kalıcı kural olarak kaydedeyim mi? (sadece bu marka / bütün markalar / sadece bu seferlik)"**
 3. Onay gelirse kuralı tek, net bir cümle olarak doğru dosyaya yaz: marka için `markalar/<marka>/revizyonlar.md`, herkes için `ortak/genel-revizyonlar.md`; bir Türkçe dil kalıbıysa ayrıca `ortak/turkce-yazim-rehberi.md`'deki yasak kalıp tablosuna.
-4. "Sadece bu seferlik" denirse, genellenebilir türden bir düzeltmeyse markanın `revizyonlar.md`'sine `izle` durumuyla tek satır not düş (kural değildir, uygulanmaz). Böylece aynı düzeltme başka bir gün, başka bir bilgisayarda tekrar gelirse fark edersin ve şunu söylersin: "Bu düzeltmeyi daha önce de verdiniz, kalıcı kural yapmamızı öneririm."
+4. "Sadece bu seferlik" denirse, genellenebilir türden bir düzeltmeyse markanın `revizyonlar.md`'sine `izle` durumuyla tek satır not düş (kural değildir, uygulanmaz). Böylece aynı düzeltme başka bir gün tekrar gelirse fark edersin ve şunu söylersin: "Bu düzeltmeyi daha önce de verdiniz, kalıcı kural yapmamızı öneririm."
 5. Kural `ortak/` dosyalarına yazıldıysa 7. bölümdeki paylaşım hatırlatmasını yap.
 
 Onay olmadan `aktif` kural yazma. Tek seferlik tercihleri `aktif` kural yapma.
@@ -121,12 +121,12 @@ Ajansta her sosyal medya uzmanı kendi markalarına bakar ve sistem her bilgisay
 
 **Ortak kurallar** (`ortak/turkce-yazim-rehberi.md`, `ortak/genel-revizyonlar.md`) ise bütün ajansın Türkçesini ilgilendirir. Bunlar şöyle paylaşılır:
 - **"Ortak kuralları paylaş"** denirse: `ortak/` dosyalarında son paylaşımdan (`.claude/yerel/son-paylasim.txt`, yoksa baştan) bu yana eklenen kuralları ve yasak kalıpları bul; hepsini tek, kopyalanabilir bir metin bloğu olarak ver (başlık: "Ortak kurallar · {tarih} · {kişi}"). Paylaşım tarihini `.claude/yerel/son-paylasim.txt`'ye yaz. Kullanıcı bu metni ekip arkadaşına WhatsApp/e-posta ile gönderir.
-- **Kullanıcı ekip arkadaşından gelen böyle bir metni yapıştırıp "bu ortak kuralları ekle" derse**: her kuralı tek tek kontrol et. Zaten varsa atla. Mevcut bir kuralla çelişiyorsa kullanıcıya sor. Diğerlerini `ortak/` dosyalarındaki ilgili tabloya ekle ("Ekleyen" sütununa gönderen kişiyi yaz) ve kaç kural eklendiğini söyle.
+- **Kullanıcı ekip arkadaşından gelen böyle bir metni yapıştırıp "bu ortak kuralları ekle" derse**: her kuralı tek tek kontrol et. Zaten varsa atla. Mevcut bir kuralla çelişiyorsa kullanıcıya sor. Diğerlerini `ortak/` dosyalarındaki ilgili tabloya ekle (tabloda "Ekleyen" sütunu varsa gönderen kişiyi yaz) ve kaç kural eklendiğini söyle.
 - Yeni bir ortak kural kaydedildiğinde kullanıcıya bir satırla hatırlat: "Bu kural bütün ajansı ilgilendiriyor; istersen 'ortak kuralları paylaş' diyerek ekip arkadaşına gönderebilirsin."
 
 **Yedek:** Bu klasör kişinin bütün marka hafızasıdır. Bilgisayar bozulursa kaybolur. İlk kurulumda ve ayda bir, klasörün OneDrive / Google Drive gibi bir yere yedeklenmesini öner (klasörü bulut klasörüne taşımak yeterli).
 
-**İsteğe bağlı git:** Klasör bir git reposuysa ve remote tanımlıysa, `markalar/`, `ortak/` veya `trendler/` değiştiğinde sadece bu klasörleri ekleyip commit + push yap (`git add markalar ortak trendler`); push reddedilirse `git pull --rebase`. Satır ekleme çakışmalarında iki tarafın satırlarını da koru, aynı satır farklı değiştirildiyse kullanıcıya sor. Git yoksa bu paragrafı tamamen yok say ve bundan hiç bahsetme.
+**İsteğe bağlı git (sadece ajans bilerek kurduysa):** Yalnızca `.claude/yerel/git-senkron` dosyası varsa, ve remote ajansın kendi **özel** reposunu gösteriyorsa, `markalar/`, `ortak/` veya `trendler/` değiştiğinde sadece bu klasörleri ekleyip commit + push yap (`git add markalar ortak trendler`); push reddedilirse `git pull --rebase`. Satır ekleme çakışmalarında iki tarafın satırlarını da koru, aynı satır farklı değiştirildiyse kullanıcıya sor. Bu dosya yoksa bu paragrafı tamamen yok say, hiçbir git komutu çalıştırma ve bundan hiç bahsetme. Remote herkese açık sistem reposunu (turkish-social-media-os) gösteriyorsa asla push yapma.
 
 ## 8. Sınırlar
 

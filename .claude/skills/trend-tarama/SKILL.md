@@ -55,8 +55,8 @@ Dosya: `trendler/YYYY-hafta-NN.md` (NN = yılın kaçıncı haftası; ör. `2026
 
 Fikir başlıkları ve açıklamalar da Türkçe yazım rehberine uygun, doğal Türkçe olmalı.
 
-## Adım 4: Kaydet ve senkronize et
-Klasör git reposuysa ve remote varsa (yoksa bu adımı sessizce atla): `git add markalar ortak trendler && git commit -m "trend: {yıl} hafta {NN}" && git push`
+## Adım 4: Kaydet
+`.claude/yerel/git-senkron` dosyası varsa (yoksa bu adımı sessizce atla, git komutu çalıştırma): `git add markalar ortak trendler && git commit -m "trend: {yıl} hafta {NN}" && git push`
 
 Kullanıcıya 3–5 satırlık özet ver: en önemli platform değişikliği, en güçlü 2–3 marka fikri.
 

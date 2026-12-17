@@ -1,6 +1,6 @@
 ---
 name: revize
-description: Ekip bir metne düzeltme ya da geri bildirim verdiğinde kullan ("bunu değiştir", "bu kelimeyi kullanma", "daha samimi olsun", "çok uzun", "bu markada emoji koyma", "ilk cümle zayıf"). Düzeltmeyi uygular, sonra bunun kalıcı kural olup olmayacağını sorar ve onaylanırsa markanın revizyonlar.md'sine ya da ortak/genel-revizyonlar.md'ye yazıp ekiple senkronize eder. Sistemin zamanla öğrenmesini sağlayan skill budur.
+description: Ekip bir metne düzeltme ya da geri bildirim verdiğinde kullan ("bunu değiştir", "bu kelimeyi kullanma", "daha samimi olsun", "çok uzun", "bu markada emoji koyma", "ilk cümle zayıf"). Düzeltmeyi uygular, sonra bunun kalıcı kural olup olmayacağını sorar ve onaylanırsa markanın revizyonlar.md'sine ya da ortak/genel-revizyonlar.md'ye yazıp. Sistemin zamanla öğrenmesini sağlayan skill budur.
 ---
 
 # Revize: düzeltmeden öğrenme
@@ -39,10 +39,12 @@ Tabloya bir satır ekle:
 
 **Çelişki:** Yeni kural eski bir kuralla çelişiyorsa eskisini silme; durumunu `kaldırıldı` yap ve nedenine "yerine {tarih} kuralı geldi" yaz.
 
+Tablodaki boş yer tutucu satırı (`| | | | | |`) varsa yeni kuralı onun yerine yaz. Kural `brand-profile.md`'deki bir satırla çelişiyorsa (ör. emoji politikası) o satırı da güncelle.
+
 ## Adım 5: Paylaşım
 - Kural `ortak/` dosyalarına yazıldıysa hatırlat: "Bu kural bütün ajansı ilgilendiriyor; istersen 'ortak kuralları paylaş' diyerek ekip arkadaşına gönderebilirsin." (CLAUDE.md 7. bölüm)
 - Marka kuralları sadece bu bilgisayarda kalır; bu normaldir.
-- Sadece klasör git reposuysa ve remote varsa (yoksa bu kısmı sessizce atla):
+- `.claude/yerel/git-senkron` dosyası varsa (yoksa bu adımı sessizce atla, git komutu çalıştırma):
 ```
 git add markalar ortak trendler
 git commit -m "<marka>: revizyon kuralı (<kısa özet>)"

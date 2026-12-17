@@ -11,7 +11,7 @@ Genel trend raporu (`trend-tarama`) bütün markalar için haftalık bir tarama 
 - `markalar/<marka>/brand-profile.md`: kategori, kitle, ses, kırmızı çizgiler
 - `markalar/<marka>/takip.md`: rakipler, anahtar kelimeler, hashtag'ler, takvim
   - Dosya yoksa ya da boşsa önce kullanıcıyla 3–5 dakikada doldur (`sablonlar/marka/takip.md`): en az 3 rakip, 5 anahtar kelime.
-- Son 4 haftadaki `trendler/` raporlarında bu markayla ilgili notlar
+- Son 14 gündeki `trendler/` raporlarında bu markayla ilgili notlar
 
 ## Adım 2: Veri kaynağını seç
 **A) ScrapeCreators API anahtarı varsa** (`SCRAPECREATORS_API_KEY` ortam değişkeni tanımlıysa; değeri asla ekrana yazma):
@@ -73,7 +73,7 @@ Veri kaynağı: {ScrapeCreators API / web araması}
 
 Fikirler ve giriş cümleleri `ortak/turkce-yazim-rehberi.md`'ye uygun, doğal Türkçe olmalı; `turkce-kontrol`'den geçir.
 
-## Adım 5: Kaydet, takip listesini güncelle, senkronize et
+## Adım 5: Kaydet ve takip listesini güncelle
 - Araştırmada yeni bir rakip ya da işe yarar anahtar kelime çıktıysa kullanıcıya sor, onaylarsa `takip.md`'ye ekle.
-- Klasör git reposuysa ve remote varsa (yoksa bu adımı sessizce atla): `git add markalar ortak trendler && git commit -m "<marka>: gündem raporu" && git push`
+- `.claude/yerel/git-senkron` dosyası varsa (yoksa bu adımı sessizce atla, git komutu çalıştırma): `git add markalar ortak trendler && git commit -m "<marka>: gündem raporu" && git push`
 - Kullanıcıya 3–5 satırlık özet ver ve "Bu fikirlerden hangisini yazalım?" diye sor. Seçilen fikir `icerik-yaz` ile yazılır.

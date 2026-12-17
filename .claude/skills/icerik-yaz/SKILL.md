@@ -51,7 +51,7 @@ Bütün seçenekleri `turkce-kontrol` skill'inden geçir. Takılan cümleyi baş
 - Kullanıcıya seçenekleri göster: her birinin altında tek satır "ne zaman/neden".
 - Görsel/video gerekiyorsa prompt'ları ekle (marka profilindeki AI politikasına uyarak).
 - Çıktıyı `markalar/<marka>/icerikler/YYYY-AA-konu/` altına `.md` olarak kaydet.
-- Klasör git reposuysa ve remote varsa (yoksa bu adımı sessizce atla): `git add markalar ortak trendler && git commit -m "<marka>: <konu> içerikleri" && git push`
+- `.claude/yerel/git-senkron` dosyası varsa (yoksa bu adımı sessizce atla, git komutu çalıştırma): `git add markalar ortak trendler && git commit -m "<marka>: <konu> içerikleri" && git push`
 
 ## Adım 7: Revizyon gelirse
 Kullanıcı düzeltme verirse → `revize` skill'i.

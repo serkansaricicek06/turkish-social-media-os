@@ -12,10 +12,10 @@ Sırayla kontrol et, her birinin sonucunu not al. Hiçbir gizli bilginin (token,
 
 1. **Doğru klasör:** Çalışma klasöründe `CLAUDE.md`, `markalar/`, `ortak/` var mı?
 2. **Yedek:** Klasör OneDrive, Google Drive, Dropbox gibi yedeklenen bir yerde mi (yolunda bu adlardan biri geçiyor mu)? Değilse kişiye öner: "Markaların bütün hafızası bu klasörde; bilgisayar bozulursa kaybolmasın diye klasörü OneDrive/Drive klasörüne taşımanı öneririm." Taşıma kişinin kararıdır.
-3. **Git ve GitHub gerekmez.** Sistem her bilgisayarda ayrı çalışır. Git ya da GitHub ile ilgili hiçbir kontrol yapma, kişiye bundan bahsetme. (Sadece klasörde zaten bir git remote'u tanımlıysa, ajans bunu bilerek kurmuştur; o zaman CLAUDE.md 7. bölümdeki git adımları geçerlidir.)
+3. **Git ve GitHub gerekmez.** Sistem her bilgisayarda ayrı çalışır. Git ya da GitHub ile ilgili hiçbir kontrol yapma, kişiye bundan bahsetme. Klasörde `.git` ve GitHub remote'u olabilir (sistem oradan indirildi); bu normaldir, dokunma ve bahsetme.
 4. **Marka var mı:** `markalar/` altında marka klasörü var mı? Yoksa karşılamanın sonunda ilk markayı eklemeye yönlendir.
 5. **Ortak kurallar:** Ajansta başka bir sosyal medya uzmanı varsa ondan "ortak kuralları paylaş" çıktısını isteyip buraya eklemesini öner (varsa).
-6. **Çakışan kişisel skill'ler:** Kullanıcının kişisel skill klasöründe (`~/.claude/skills`, Windows'ta `%USERPROFILE%\.claude\skills`) bu repodaki skill'lerle aynı isimde klasör var mı? (ör. `caption-writer`, `hook-writer`, `brand-profile`, `reels-script`). Varsa uyar: Claude yanlış sürümü seçebilir; kaldırmak ya da yeniden adlandırmak kişinin kararıdır, sen silme.
+6. **Çakışan skill'ler:** Kurulu Claude eklentilerinde (plugin) aynı isimli skill'ler varsa (ör. `caption-writer`, `brand-profile`) bunu da not et ve kişiye eklentiyi bu klasörde kapatmasını öner. Ayrıca kişisel skill'ler: Kullanıcının kişisel skill klasöründe (`~/.claude/skills`, Windows'ta `%USERPROFILE%\.claude\skills`) bu repodaki skill'lerle aynı isimde klasör var mı? (ör. `caption-writer`, `hook-writer`, `brand-profile`, `reels-script`). Varsa uyar: Claude yanlış sürümü seçebilir; kaldırmak ya da yeniden adlandırmak kişinin kararıdır, sen silme.
 7. **Opsiyonel:** `SCRAPECREATORS_API_KEY` ortam değişkeni tanımlı mı? (sadece var/yok söyle; değeri yazma). Yoksa sorun değil, sistem web aramasıyla çalışır.
 
 ## Adım 2: Kişiye sonucu ve kuralları anlat
@@ -50,7 +50,7 @@ Bütün komutlar ve örnekler **KULLANIM.md** dosyasında. Ne zaman istersen "si
 ## Adım 3: İşaretle
 Kontroller tamamlanıp mesaj verildikten sonra (sorunlar çözülmemiş olsa bile) `.claude/yerel/kurulum-tamam` dosyasını oluştur, içine tarih ve kontrol sonuçlarının kısa özetini yaz. Bu dosya `.gitignore`'dadır; sadece bu bilgisayara aittir, böylece karşılama her sohbette tekrarlanmaz.
 
-Klasör yedeklenen bir yerde değilse ayda bir, bir sohbetin başında tek satırla hatırlat.
+Klasör yedeklenen bir yerde değilse ayda bir, bir sohbetin başında tek satırla hatırlat; son hatırlatma tarihini `.claude/yerel/son-yedek-hatirlatma.txt`'ye yaz.
 
 ## Adım 4: Kişinin isteğine geç
 Kişi ilk mesajında bir şey istediyse (ör. post), karşılamadan sonra hemen onu yap.

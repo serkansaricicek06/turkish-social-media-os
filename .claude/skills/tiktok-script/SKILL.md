@@ -77,7 +77,7 @@ three). Use keyword + niche hashtags, not generic high-volume ones. Hand the cap
 
 Default to **native filming** for faces/voices (it out-trusts AI on TikTok). For **faceless niches,
 b-roll, or unfilmable concepts**, use the bundled Veo prompt pack
-(`references/veo-prompt-pack.md`; API layer in `tools/integrations/veo.md`) — generated
+(`references/veo-prompt-pack.md`) — generated
 "native/handheld," not glossy. **AI-disclosure** is auto on TikTok via WoopSocial.
 
 ## Step 8 — Hand off
@@ -117,7 +117,7 @@ b-roll, or unfilmable concepts**, use the bundled Veo prompt pack
 - `reels-script` — Instagram Reels; `youtube-shorts` — Shorts; `cross-platform-repurposing`
   — adapt across them.
 - `caption-writer` — the caption; `scheduling-and-queue` — schedule the post.
-- `tools/integrations/veo.md` — the Veo API/connection layer.
+- Veo: use Google Flow or the Gemini API manually (this repo has no Veo integration file).
 
 ## References
 

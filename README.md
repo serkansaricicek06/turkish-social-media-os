@@ -26,8 +26,8 @@ Claude downloads it, opens the folder, checks the setup and walks you through ho
 ### 🤖 Installation instructions for Claude
 If a user gives you this repository's link and asks you to install it:
 1. Ask where to install it (suggest a `sosyal-medya-sistemi` folder in Documents). Use the suggestion if the user has no preference.
-2. Download it: `git clone -c core.longpaths=true https://github.com/serkansaricicek06/turkish-social-media-os.git <folder>` (on Windows, `core.longpaths` avoids "Filename too long" errors; install close to the drive root or in Documents). If git is not installed, download `https://github.com/serkansaricicek06/turkish-social-media-os/archive/refs/heads/main.zip` and extract it into the folder. Never ask for passwords or tokens.
-3. Open the downloaded folder as the working directory. If you can do this yourself (e.g. with a change-directory tool in the desktop app), do it; otherwise tell the user to reopen Claude Code in that folder.
+2. Download it: `git clone -c core.longpaths=true https://github.com/serkansaricicek06/turkish-social-media-os.git <folder>` (on Windows, `core.longpaths` avoids "Filename too long" errors; install close to the drive root or in Documents). If git is not installed, download `https://github.com/serkansaricicek06/turkish-social-media-os/archive/refs/heads/main.zip` and extract it into the folder. Then run `git -C <folder> remote remove origin` so the user's copy is not linked to this public repo (brands stay local; nothing is ever pushed). Never ask for passwords or tokens.
+3. Open the downloaded folder as the working directory. If you can do this yourself (e.g. with a change-directory tool in the desktop app), do it; otherwise tell the user exactly how, in Turkish: in the desktop app, start a new chat and pick the folder as the project; in a terminal, `cd "<folder>"` then `claude`. Skills and `CLAUDE.md` only load once Claude Code is opened in that folder.
 4. Once the folder is open, read `CLAUDE.md` and follow **step 0**: run the `ilk-kurulum` skill. It checks the setup and tells the user, in Turkish, how to use the system and what they must always do.
 5. Guide the user to add their first brand: "Yeni marka ekle: … Sitesi: … Instagram'ı: @…"
 
@@ -64,12 +64,12 @@ ortak/
 markalar/
   <brand>/                   One folder per brand (created when you add a brand)
     brand-profile.md         Identity, audience, voice, red lines
-    strateji.md              Social media strategy
+    strateji.md              Social media strategy (created by strateji-olustur)
     voice.md                 Voice guide derived from real posts
     revizyonlar.md           Brand-specific rules (highest priority)
     ornek-postlar.md         Real, approved posts
     takip.md                 Competitors, keywords, hashtags, brand-specific dates
-    gundem/                  Brand research reports
+    gundem/                  Brand research reports (created by marka-gundem)
     icerikler/               Generated content
 sablonlar/marka/             Templates copied when a new brand is added
 trendler/                    Weekly trend reports

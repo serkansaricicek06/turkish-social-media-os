@@ -46,9 +46,11 @@ Postlar geldiyse:
 
 Sonra sırayla öner: ilk `marka-gundem` raporu, ardından `strateji-olustur` ile markanın sosyal medya stratejisi.
 
+**Markanın henüz hesabı ya da postu yoksa:** sesi profildeki "Ses ve dil" bölümüne dayanarak başlat, `voice.md`'yi boş bırak; ilk 10 yayınlanan postu `ornek-postlar.md`'ye ekleyip sonra `voice-builder` çalıştırmayı öner.
+
 ## Adım 5: Onay ve kayıt
 - Profilin 5–6 satırlık özetini göster, tek tur düzeltme iste.
-- Onaydan sonra, klasör git reposuysa ve remote varsa (yoksa atla): `git add markalar ortak trendler && git commit -m "yeni marka: <marka>" && git push`
+- Onaydan sonra, `.claude/yerel/git-senkron` dosyası varsa (yoksa bu adımı sessizce atla, git komutu çalıştırma): `git add markalar ortak trendler && git commit -m "yeni marka: <marka>" && git push`
 
 ## Kalite çıtası
 - Profili okuyan, markayı hiç tanımayan biri on-brand bir post yazabilir mi?
