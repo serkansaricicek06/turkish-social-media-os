@@ -26,7 +26,7 @@ Claude downloads it, opens the folder, checks the setup and walks you through ho
 ### 🤖 Installation instructions for Claude
 If a user gives you this repository's link and asks you to install it:
 1. Ask where to install it (suggest a `sosyal-medya-sistemi` folder in Documents). Use the suggestion if the user has no preference.
-2. Download it: `git clone https://github.com/serkansaricicek06/turkish-social-media-os.git <folder>`. If git is not installed, download `https://github.com/serkansaricicek06/turkish-social-media-os/archive/refs/heads/main.zip` and extract it into the folder. Never ask for passwords or tokens.
+2. Download it: `git clone -c core.longpaths=true https://github.com/serkansaricicek06/turkish-social-media-os.git <folder>` (on Windows, `core.longpaths` avoids "Filename too long" errors; install close to the drive root or in Documents). If git is not installed, download `https://github.com/serkansaricicek06/turkish-social-media-os/archive/refs/heads/main.zip` and extract it into the folder. Never ask for passwords or tokens.
 3. Open the downloaded folder as the working directory. If you can do this yourself (e.g. with a change-directory tool in the desktop app), do it; otherwise tell the user to reopen Claude Code in that folder.
 4. Once the folder is open, read `CLAUDE.md` and follow **step 0**: run the `ilk-kurulum` skill. It checks the setup and tells the user, in Turkish, how to use the system and what they must always do.
 5. Guide the user to add their first brand: "Yeni marka ekle: … Sitesi: … Instagram'ı: @…"
