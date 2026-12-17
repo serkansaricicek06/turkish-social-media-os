@@ -1,0 +1,29 @@
+# Büyük medya dosyaları repoya girmez
+*.mp4
+*.mov
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.psd
+*.zip
+# Gizli bilgiler
+.env
+*.key
+.claude/settings.local.json
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
+# Müşteri belgeleri repoya girmez
+*.pdf
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.pptx
+# Bu bilgisayara özel dosyalar (ilk kurulum işareti vb.)
+.claude/yerel/
+# Herkese açık repo: gerçek marka (müşteri) klasörleri asla repoya girmez
+markalar/*/
+gundem/
